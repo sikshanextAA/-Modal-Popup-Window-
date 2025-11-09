@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polished Modal Popup</title>
+    <!-- Link to Google Fonts for better typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Link to our CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="page-content">
+        <h1>A Nicer Modal Window</h1>
+        <p>This example features a more modern design, smoother animations, and better user experience.</p>
+        <button id="open-modal-btn" class="action-button">Launch Modal</button>
+    </div>
+
+    <!-- The Modal Backdrop -->
+    <div id="modal-backdrop" class="modal-backdrop">
+        <!-- The Modal Window -->
+        <div class="modal-content">
+            <!-- Modal Header with SVG close button -->
+            <div class="modal-header">
+                <h2>Join Our Newsletter!</h2>
+                <button id="close-modal-btn" class="close-button">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+            
+            <!-- Modal Body -->
+            <div class="modal-body">
+                <p>Stay up to date with our latest news and offers. We promise not to spam your inbox!</p>
+                <input type="email" placeholder="Enter your email" class="modal-input">
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <button class="action-button secondary">Maybe Later</button>
+                <button class="action-button primary">Subscribe</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+/* --- CSS Variables for Easy Theming --- */
+:root {
+    --primary-color: #6a5af9;
+    --secondary-color: #f7f7f7;
+    --background-color: #121212;
+    --text-color: #e0e0e0;
+    --modal-bg: #1e1e1e;
+    --border-color: #333333;
+    --shadow-color: rgba(0, 0, 0, 0.5);
+    --font-family: 'Poppins', sans-serif;
+    --transition-speed: 0.3s;
+}
+
+/* --- General Body & Page Styles --- */
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Helper class to prevent body scrolling when modal is open */
+.modal-open {
+    overflow: hidden;
+}
+
+.page-content {
+    text-align: center;
+}
+
+/* --- Buttons --- */
+.action-button {
+    font-family: var(--font-family);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 12px 30px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    transition: all var(--transition-speed) ease;
+    background: linear-gradient(45deg, var(--primary-color), #a46de8);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.action-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.3);
+}
+
+.action-button.secondary {
+    background: #333;
+}
+.action-button.secondary:hover {
+    background: #444;
+}
+
+/* --- Modal Styles --- */
+
+/* The dark overlay */
+.modal-backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+
+    /* Hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-speed) ease, visibility var(--transition-speed) ease;
+}
+
+/* Make backdrop visible when active */
+.modal-backdrop.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* The modal window itself */
+.modal-content {
+    background-color: var(--modal-bg);
+    padding: 25px 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px var(--shadow-color);
+    width: 90%;
+    max-width: 450px;
+    border: 1px solid var(--border-color);
+    
+    /* Animation */
+    transform: translateY(-50px);
+    opacity: 0;
+    transition: transform var(--transition-speed) ease, opacity var(--transition-speed) ease;
+}
+
+/* Animate modal content when backdrop is shown */
+.modal-backdrop.show .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* --- Modal Sections --- */
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.close-button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    color: var(--text-color);
+    transition: color 0.2s;
+}
+.close-button:hover {
+    color: var(--primary-color);
+}
+
+.modal-body {
+    margin-bottom: 25px;
+}
+
+.modal-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-color);
+    background-color: #2a2a2a;
+    color: var(--text-color);
+    font-size: 1rem;
+    box-sizing: border-box; /* Important for padding */
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
